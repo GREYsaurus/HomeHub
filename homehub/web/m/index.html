@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HomeHub">
+<meta name="theme-color" content="#0f1115">
+<link rel="apple-touch-icon" href="/m/static/apple-touch-icon.png">
+<link rel="manifest" href="/m/static/manifest.json">
+<link rel="stylesheet" href="/m/static/m.css">
+<title>HomeHub</title>
+<script>window.HH = { demo: __DEMO__ };</script>
+</head>
+<body>
+
+<!-- sign in -->
+<section id="login" class="login" hidden>
+  <div class="login-card">
+    <img src="/m/static/icon-192.png" alt="" class="login-logo">
+    <h1>HomeHub</h1>
+    <p class="muted">Enter the phone password you set in HomeHub on your PC.</p>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Phone password">
+    <button class="btn primary big" id="pwGo">Sign in</button>
+    <p class="err" id="pwErr"></p>
+  </div>
+</section>
+
+<!-- app -->
+<div id="app" class="app" hidden>
+  <nav class="tabs" id="tabs">
+    <div class="rail-brand"><img src="/m/static/icon-192.png" alt=""><span>HomeHub</span></div>
+    <button data-tab="home" class="on"><i>⌂</i><span>Home</span></button>
+    <button data-tab="lights"><i>💡</i><span>Lights</span></button>
+    <button data-tab="cams"><i>◉</i><span>Cameras</span></button>
+    <button data-tab="tvs"><i>📺</i><span>TVs</span></button>
+    <button data-tab="net"><i>📶</i><span>Network</span></button>
+  </nav>
+
+  <main class="content">
+    <header class="top">
+      <h1 id="title">Home</h1>
+      <div class="top-actions"><span class="conn" id="conn"></span><button class="icon" id="refresh" aria-label="Refresh">↻</button><button class="icon" id="menu" aria-label="Menu">⋯</button></div>
+    </header>
+
+    <!-- HOME -->
+    <section class="tab on" id="t-home">
+      <div class="wx-card" id="wx"></div>
+      <div class="quick">
+        <button class="qbtn danger" id="qOff"><i>⏻</i>Everything off</button>
+        <button class="qbtn" id="qLightsOn"><i>💡</i>Lights on</button>
+        <button class="qbtn" id="qArm"><i>🛡️</i><span id="qArmTxt">Arm Blink</span></button>
+        <button class="qbtn" id="qGuest"><i>📶</i><span id="qGuestTxt">Guest Wi-Fi</span></button>
+      </div>
+      <div class="tiles" id="tiles"></div>
+      <h2>Recent clips</h2>
+      <div class="hscroll" id="homeClips"></div>
+    </section>
+
+    <!-- LIGHTS -->
+    <section class="tab" id="t-lights">
+      <div class="row-actions"><button class="pill-btn" data-all="1">All on</button><button class="pill-btn" data-all="0">All off</button></div>
+      <div id="lightList"></div>
+    </section>
+
+    <!-- CAMERAS -->
+    <section class="tab" id="t-cams">
+      <div class="seg" id="camSeg"><button class="on" data-seg="live">Cameras</button><button data-seg="clips">Clips</button></div>
+      <div id="camSys"></div>
+      <div class="cam-grid" id="camGrid"></div>
+      <div id="clipWrap" hidden>
+        <select id="clipCam" class="select"><option value="">All cameras</option></select>
+        <div class="clip-grid" id="clipGrid"></div>
+      </div>
+    </section>
+
+    <!-- TVs -->
+    <section class="tab" id="t-tvs">
+      <div class="seg" id="tvSeg"></div>
+      <div id="tvPane"></div>
+    </section>
+
+    <!-- NETWORK -->
+    <section class="tab" id="t-net">
+      <div class="tiles" id="netTiles"></div>
+      <div class="row-actions" id="netActions"></div>
+      <div class="fw-line" id="fwLine"></div>
+      <input id="devSearch" class="search" placeholder="Search devices">
+      <div id="devList"></div>
+    </section>
+  </main>
+</div>
+
+<!-- bottom sheet -->
+<div class="sheet-bg" id="sheetBg" hidden></div>
+<div class="sheet" id="sheet" hidden>
+  <div class="grab"></div>
+  <div class="sheet-head"><div><h3 id="sheetTitle"></h3><div class="muted" id="sheetMeta"></div></div><button class="icon" id="sheetClose">✕</button></div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<!-- confirm -->
+<div class="sheet-bg" id="dlgBg" hidden></div>
+<div class="dlg" id="dlg" hidden>
+  <p id="dlgMsg"></p>
+  <div class="dlg-btns"><button class="btn" id="dlgNo">Cancel</button><button class="btn primary" id="dlgYes">OK</button></div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="/m/static/m.js"></script>
+</body>
+</html>

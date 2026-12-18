@@ -1,0 +1,10 @@
+aiohttp>=3.9
+python-kasa>=0.10
+blinkpy>=0.26.0
+pywebview>=5.0
+keyring>=24
+imageio-ffmpeg>=0.5
+tplinkrouterc6u>=5.40
+androidtvremote2>=0.3
+zeroconf>=0.130
+segno>=1.5

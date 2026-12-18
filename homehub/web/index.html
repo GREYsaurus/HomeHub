@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeHub</title>
+<link rel="icon" href="/static/homehub.ico">
+<link rel="stylesheet" href="/static/app.css">
+<script>window.HH = { token: "__TOKEN__", demo: __DEMO__ };</script>
+</head>
+<body>
+<div class="shell">
+  <aside class="nav">
+    <div class="brand"><span class="logo">⌂</span><span>HomeHub</span></div>
+    <button class="nav-item active" data-view="overview"><span class="ico">◧</span>Overview</button>
+    <button class="nav-item" data-view="lights"><span class="ico">💡</span>Lights</button>
+    <button class="nav-item" data-view="cameras"><span class="ico">◉</span>Cameras</button>
+    <button class="nav-item" data-view="clips"><span class="ico">▶</span>Clips</button>
+    <button class="nav-item" data-view="tvs"><span class="ico">📺</span>TVs</button>
+    <button class="nav-item" data-view="network"><span class="ico">📶</span>Network</button>
+    <button class="nav-item" data-view="locks"><span class="ico">🔒</span>Locks</button>
+    <div class="nav-spacer"></div>
+    <button class="nav-item" data-view="settings"><span class="ico">⚙</span>Settings</button>
+    <div class="demo-badge" id="demoBadge" hidden>DEMO MODE</div>
+  </aside>
+
+  <main class="main">
+    <!-- OVERVIEW -->
+    <section class="view active" id="view-overview">
+      <header class="view-head">
+        <div><h1 id="greeting">Home</h1><p class="sub" id="clock"></p></div>
+        <div class="weather" id="weather"></div>
+        <div class="head-actions">
+          <button class="btn" id="ovAllOn">All lights on</button>
+          <button class="btn" id="ovAllOff">All lights off</button>
+          <button class="btn" id="ovEverythingOff" title="Lights and TVs">Everything off</button>
+        </div>
+      </header>
+      <div class="stats">
+        <div class="stat"><div class="stat-num" id="stLights">–</div><div class="stat-label">lights on</div></div>
+        <div class="stat"><div class="stat-num" id="stCams">–</div><div class="stat-label">cameras online</div></div>
+        <div class="stat"><div class="stat-num" id="stArmed">–</div><div class="stat-label">Blink system</div></div>
+        <div class="stat"><div class="stat-num" id="stClips">–</div><div class="stat-label">clips today</div></div>
+        <div class="stat"><div class="stat-num" id="stNet">–</div><div class="stat-label" id="stNetLabel">internet</div></div>
+      </div>
+      <h2>Cameras</h2>
+      <div class="cam-grid compact" id="ovCams"></div>
+      <h2>Lights</h2>
+      <div class="chip-row" id="ovLights"></div>
+      <h2>TVs</h2>
+      <div class="chip-row" id="ovTvs"></div>
+      <h2>Recent clips</h2>
+      <div class="clip-grid" id="ovClips"></div>
+    </section>
+
+    <!-- LIGHTS -->
+    <section class="view" id="view-lights">
+      <header class="view-head">
+        <div><h1>Lights</h1><p class="sub" id="lightsSub"></p></div>
+        <div class="head-actions">
+          <button class="btn" id="rescan">Rescan network</button>
+          <button class="btn" id="allOn">All on</button>
+          <button class="btn" id="allOff">All off</button>
+        </div>
+      </header>
+      <div id="lightsNotice"></div>
+      <div id="lightRooms"></div>
+    </section>
+
+    <!-- CAMERAS -->
+    <section class="view" id="view-cameras">
+      <header class="view-head">
+        <div><h1>Cameras</h1><p class="sub" id="camSub"></p></div>
+        <div class="head-actions" id="systemArm"></div>
+      </header>
+      <div id="blinkLogin"></div>
+      <div class="cam-grid" id="camGrid"></div>
+    </section>
+
+    <!-- CLIPS -->
+    <section class="view" id="view-clips">
+      <header class="view-head">
+        <div><h1>Clips</h1><p class="sub" id="clipSub"></p></div>
+        <div class="head-actions">
+          <select id="clipFilter" class="select"><option value="">All cameras</option></select>
+          <select id="clipSource" class="select"><option value="">Cloud + USB</option><option value="cloud">Cloud only</option><option value="usb">USB only</option></select>
+          <button class="btn" id="clipRefresh">Refresh</button>
+          <button class="btn" id="openFolder">Saved clips folder</button>
+        </div>
+      </header>
+      <div class="clip-grid" id="clipGrid"></div>
+    </section>
+
+    <!-- TVS -->
+    <section class="view" id="view-tvs">
+      <header class="view-head">
+        <div><h1>TVs</h1><p class="sub" id="tvSub"></p></div>
+        <div class="head-actions"><button class="btn" id="tvAdd">Add a TV</button></div>
+      </header>
+      <div id="tvPair"></div>
+      <div class="tv-grid" id="tvGrid"></div>
+    </section>
+
+    <!-- NETWORK -->
+    <section class="view" id="view-network">
+      <header class="view-head">
+        <div><h1>Network</h1><p class="sub" id="netSub"></p></div>
+        <div class="head-actions" id="netActions"></div>
+      </header>
+      <div id="netSetup"></div>
+      <div class="stats net-stats" id="netStats"></div>
+      <div class="fw" id="netFw" hidden></div>
+      <div class="net-toolbar" id="netToolbar" hidden>
+        <input id="netSearch" placeholder="Search devices…">
+        <select id="netFilter" class="select"><option value="">All devices</option><option value="online">Online</option><option value="wifi">Wi-Fi</option><option value="wired">Wired</option><option value="guest">Guest</option><option value="new">New</option><option value="blocked">Blocked</option></select>
+      </div>
+      <div id="netDevices"></div>
+    </section>
+
+    <!-- LOCKS -->
+    <section class="view" id="view-locks">
+      <header class="view-head"><div><h1>Locks</h1></div></header>
+      <div id="lockList"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings">
+      <header class="view-head"><div><h1>Settings</h1></div></header>
+      <div class="panel">
+        <h3>Kasa / Tapo lights</h3>
+        <p class="hint">Older Kasa devices need nothing here. Newer ones (and Tapo-branded plugs and bulbs) need the email and password of your TP-Link / Tapo account. The password is stored in Windows Credential Manager.</p>
+        <label>TP-Link account email<input id="setUser" type="email" autocomplete="off"></label>
+        <label>TP-Link password <span class="muted" id="pwState"></span><input id="setPass" type="password" autocomplete="new-password" placeholder="Leave blank to keep current"></label>
+        <label>Device IPs to add by hand (one per line, optional)<textarea id="setHosts" rows="3" placeholder="192.168.1.50"></textarea></label>
+        <div class="row"><button class="btn primary" id="saveKasa">Save and rescan</button><button class="btn ghost" id="clearPass">Forget password</button></div>
+      </div>
+      <div class="panel" id="phonePanel">
+        <h3>Phone access</h3>
+        <p class="hint">Control HomeHub from your iPhone, at home or away. For away from home, install the free <b>Tailscale</b> app on this PC and on your iPhone, and sign in to both with the same account. Your phone can then reach this PC privately, and HomeHub is never exposed to the open internet. This PC must be on with HomeHub running.</p>
+        <label>Phone password <span class="muted" id="phPwState"></span><input id="phPass" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label>
+        <div class="row" style="margin-bottom:14px"><button class="btn primary" id="phSave">Save password</button><button class="btn" id="phToggle">Turn on phone access</button><button class="btn ghost" id="phSignOut">Sign out all phones</button></div>
+        <div id="phInfo"></div>
+      </div>
+      <div class="panel">
+        <h3>Router</h3>
+        <p class="hint">Use the router's <b>local admin password</b>, the one for its web page at 192.168.0.1 or tplinkwifi.net, not your TP-Link ID. The password is stored in Windows Credential Manager. Your router allows one admin sign-in at a time. HomeHub signs in for a second each minute, then signs out.</p>
+        <label>Router address<input id="setRouterHost" placeholder="192.168.0.1"></label>
+        <label>Router admin password <span class="muted" id="routerPwState"></span><input id="setRouterPass" type="password" autocomplete="new-password" placeholder="Leave blank to keep current"></label>
+        <div class="row"><button class="btn primary" id="saveRouter">Save and connect</button></div>
+      </div>
+      <div class="panel">
+        <h3>Blink</h3>
+        <p class="hint" id="blinkSetState"></p>
+        <label>Show clips from the last <input id="setDays" type="number" min="1" max="60" class="num"> days</label>
+        <div class="row"><button class="btn primary" id="saveBlink">Save</button><button class="btn ghost" id="blinkLogout">Sign out of Blink</button></div>
+      </div>
+      <div class="panel">
+        <h3>Refresh rates</h3>
+        <label>Check lights every <input id="setKasaPoll" type="number" min="2" max="120" class="num"> seconds</label>
+        <label>Check cameras every <input id="setBlinkPoll" type="number" min="15" max="600" class="num"> seconds</label>
+        <div class="row"><button class="btn primary" id="saveRates">Save</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="modalTitle"></h3><span class="modal-meta" id="modalMeta"></span><button class="icon-btn" id="modalClose">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+<div class="modal" id="dlg" hidden>
+  <div class="modal-card dlg-card">
+    <div class="dlg-body"><p id="dlgMsg"></p><input id="dlgInput" hidden></div>
+    <div class="modal-foot"><button class="btn ghost" id="dlgNo">Cancel</button><button class="btn primary" id="dlgYes">OK</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
